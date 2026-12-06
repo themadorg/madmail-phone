@@ -12,7 +12,9 @@ val hasSigning = signingValues.values.all { !it.isNullOrBlank() }
 check(signingValues.values.all { it.isNullOrBlank() } || hasSigning) { "Supply all four MADMAIL signing environment variables, or none." }
 android {
     namespace = "org.madmail.mobile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "org.madmail.mobile"
         minSdk = 26
