@@ -12,7 +12,9 @@ val hasSigning = signingValues.values.all { !it.isNullOrBlank() }
 check(signingValues.values.all { it.isNullOrBlank() } || hasSigning) { "Supply all four MADMAIL signing environment variables, or none." }
 android {
     namespace = "org.madmail.mobile"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     defaultConfig {
         applicationId = "org.madmail.mobile"
         minSdk = 26
@@ -76,7 +78,7 @@ tasks.register("verifyReleaseSigning") {
 }
 tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn("verifyReleaseSigning") }
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2025.04.01"))
+    implementation(platform("androidx.compose:compose-bom:2026.11.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.ui:ui")
