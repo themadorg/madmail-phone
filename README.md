@@ -56,6 +56,12 @@ export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/28.2.13676358"
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`. Minimum Android 8.0/API 26. This development bootstrap targets API 35; reassess target SDK and local-network permissions before distribution. No signing keys or server secrets belong in this repository.
 
+`app/gradle.lockfile` lists the exact version of every library in the app. After changing a dependency, update it and commit it with the change:
+
+```sh
+./gradlew :app:dependencies --configuration releaseRuntimeClasspath --write-locks
+```
+
 
 Release APKs must use a stable signing key and increasing `-PappVersionCode=N -PappVersionName=X`. Never distribute the development signing key. `scripts/prepare-engine.sh` builds a missing engine from pinned upstream source with the checked-in Android storage patch; it requires Rust/rustup and uv in addition to the NDK. `scripts/build-engine.sh` uses locked Cargo dependencies and cargo-zigbuild 0.24.0, records binary/patch hashes in the packaged manifest, and does not commit the binary. Review the manifest change after rebuilding. The upstream license is included in app assets. Source revision and patch are documented in [engine lifecycle](docs/engine-lifecycle.md).
 

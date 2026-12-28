@@ -77,6 +77,15 @@ tasks.register("verifyReleaseSigning") {
     }
 }
 tasks.matching { it.name == "preReleaseBuild" }.configureEach { dependsOn("verifyReleaseSigning") }
+
+// gradle.lockfile lists the exact version of every library that ships in the app, including the
+// indirect ones, so that tools can check them for known vulnerabilities. A release build fails if
+// a version there is older than what is asked for below. After changing a dependency, run
+// ./gradlew :app:dependencies --configuration releaseRuntimeClasspath --write-locks
+configurations.matching { it.name == "releaseRuntimeClasspath" }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
+}
+
 dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.11.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
